@@ -1,0 +1,32 @@
+name: BFPlugin
+version: '${project.version}'
+main: fr.blockfarmers.bfplugin.BFPlugin
+api-version: '1.21'
+authors: [BlockFarmers]
+description: Plugin principal du serveur BlockFarmers.
+
+# Téléchargées automatiquement depuis Maven Central au premier démarrage
+libraries:
+  - com.zaxxer:HikariCP:6.2.1
+  - org.mariadb.jdbc:mariadb-java-client:3.5.1
+
+commands:
+  mail:
+    description: Ouvre votre boîte aux lettres de récompenses.
+    usage: /mail
+    aliases: [recompenses]
+  bfplugin:
+    description: Commandes d'administration de BFPlugin.
+    usage: /bfplugin reload
+    aliases: [bf]
+
+permissions:
+  bfplugin.mail:
+    description: Ouvrir sa boîte aux lettres avec /mail.
+    default: true
+  bfplugin.reload:
+    description: Recharger la configuration avec /bfplugin reload.
+    default: op
+  bfplugin.mail.admin:
+    description: Envoyer des objets, gérer les modèles et recharger la config.
+    default: op

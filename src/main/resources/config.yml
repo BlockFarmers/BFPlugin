@@ -1,0 +1,173 @@
+# ==========================================================
+#  BFPlugin - Configuration
+# ==========================================================
+# Tous les textes utilisent le format MiniMessage :
+#   https://docs.advntr.dev/minimessage/format.html
+# Exemples : <red>, <#ff8800>, <bold>, <gradient:gold:yellow>texte</gradient>
+# Les codes & (ex : &c) ne sont PAS pris en charge.
+#
+# Après modification : /bfplugin reload
+# (sauf la section "database" qui nécessite un redémarrage)
+
+# Ne pas modifier : sert à mettre à jour ce fichier automatiquement
+config-version: 2
+
+# ----------------------------------------------------------
+#  Base de données MariaDB / MySQL
+# ----------------------------------------------------------
+database:
+  host: localhost
+  port: 3306
+  name: blockfarmers
+  user: bfplugin
+  password: 'changeme'
+  # Préfixe des tables (lettres, chiffres et _ uniquement)
+  table-prefix: 'bf_'
+  # Nombre maximum de connexions simultanées
+  pool-size: 6
+  # Options supplémentaires transmises au driver MariaDB
+  properties: {}
+
+# ----------------------------------------------------------
+#  Système de mail
+# ----------------------------------------------------------
+mail:
+  # true : si le joueur est en ligne ET a la place, l'objet va directement
+  # dans son inventaire au lieu de passer par /mail (send et give)
+  direct-give-if-space: true
+  # Quantité maximale autorisée par commande send/give
+  max-amount: 2304
+  # Prévenir le joueur (s'il est en ligne) quand il reçoit un objet
+  notify-on-receive: true
+  # Prévenir le joueur à la connexion s'il a des objets en attente
+  notify-on-join: true
+  # Délai avant ce message (20 ticks = 1 seconde)
+  join-notify-delay: 60
+
+# ----------------------------------------------------------
+#  Menu /mail
+# ----------------------------------------------------------
+menu:
+  title: '<gradient:#FFAA00:#FFE45C><bold>Récompenses en attente</bold></gradient>'
+  # Nombre de lignes (2 à 6). La dernière ligne sert aux boutons.
+  rows: 6
+  # Format de la date affichée sur les objets
+  date-format: 'dd/MM/yyyy HH:mm'
+
+  # Lignes ajoutées à la description de chaque objet en attente
+  # Placeholders : <sender>, <reason>, <date>
+  item-lore:
+    - ''
+    - '<dark_gray>───────────────'
+    - '<gray>De : <white><sender>'
+    - '<gray>Raison : <white><reason>'
+    - '<gray>Reçu le : <white><date>'
+    - ''
+    - '<yellow>▶ Clic pour récupérer'
+
+  # Remplissage de la barre de boutons
+  filler:
+    enabled: true
+    material: GRAY_STAINED_GLASS_PANE
+    name: ' '
+
+  # Objet affiché quand la boîte est vide
+  # slot : position dans la zone des objets (0 = en haut à gauche)
+  empty:
+    enabled: true
+    slot: 22
+    material: BARRIER
+    name: '<red>Aucune récompense en attente'
+    lore:
+      - '<gray>Revenez plus tard !'
+
+  # Boutons de la dernière ligne
+  # slot : position dans la ligne de boutons (0 à 8)
+  # custom-model-data : optionnel, pour une texture ItemsAdder par exemple
+  # Placeholders : <page>, <pages>, <count>
+  buttons:
+    previous:
+      slot: 0
+      material: ARROW
+      name: '<yellow>◀ Page précédente'
+      lore:
+        - '<gray>Page <white><page></white>/<white><pages>'
+    close:
+      slot: 4
+      material: OAK_DOOR
+      name: '<red>Fermer'
+    claim-all:
+      slot: 6
+      material: HOPPER
+      name: '<green><bold>Tout récupérer'
+      lore:
+        - '<gray><white><count></white> objet(s) en attente'
+        - ''
+        - '<gray>Récupère tout ce qui rentre'
+        - '<gray>dans votre inventaire.'
+    next:
+      slot: 8
+      material: ARROW
+      name: '<yellow>Page suivante ▶'
+      lore:
+        - '<gray>Page <white><page></white>/<white><pages>'
+
+  # Sons (clés Minecraft). Laisser vide '' pour désactiver.
+  sounds:
+    open: 'block.chest.open'
+    claim: 'entity.item.pickup'
+    page: 'ui.button.click'
+    error: 'entity.villager.no'
+
+# ----------------------------------------------------------
+#  Messages
+# ----------------------------------------------------------
+messages:
+  prefix: '<dark_gray>[<gold>BlockFarmers</gold>]</dark_gray> '
+  # Nom affiché quand l'expéditeur est la console
+  console-name: 'Serveur'
+  # Texte affiché quand aucune raison n'a été donnée
+  no-reason: 'Aucune'
+
+  no-permission: '<red>Vous n''avez pas la permission.'
+  player-only: '<red>Cette commande est réservée aux joueurs.'
+  player-not-found: '<red>Le joueur <white><player></white> ne s''est jamais connecté sur ce serveur.'
+  invalid-amount: '<red>Quantité invalide (entre 1 et <max>).'
+  hand-empty: '<red>Vous devez tenir un objet en main.'
+  unknown-item: '<red>Objet ou modèle inconnu : <white><item>'
+  database-error: '<red>Erreur de base de données, réessayez plus tard.'
+  reloaded: '<green>Configuration et modèles rechargés.'
+  usage-bfplugin: '<red>Usage : /bfplugin reload'
+
+  # <player>, <amount>, <item>
+  sent: '<white><item></white> <gray>(x<amount>)</gray> <green>envoyé dans les récompenses de <white><player></white>.'
+  sent-direct: '<white><item></white> <gray>(x<amount>)</gray> <green>donné directement à <white><player></white>.'
+  # <amount>, <item>, <sender>
+  received: '<yellow>Vous avez reçu <white><item></white> <gray>(x<amount>)</gray> ! <click:run_command:/mail><hover:show_text:"<gray>Voir mes récompenses en attente"><gold><u>[Ouvrir]</u></gold></hover></click>'
+  received-direct: '<green>Vous avez reçu <white><item></white> <gray>(x<amount>)</gray> <green>dans votre inventaire !'
+  # <count>
+  join-notify: '<yellow>Vous avez <gold><count></gold> récompense(s) en attente ! <click:run_command:/mail><hover:show_text:"<gray>Voir mes récompenses en attente"><gold><u>[Cliquez ici]</u></gold></hover></click>'
+
+  inventory-full: '<red>Votre inventaire est plein !'
+  already-claimed: '<red>Cet objet a déjà été récupéré.'
+  # <amount>, <item>
+  claimed: '<green>Vous avez récupéré <white><item></white> <gray>(x<amount>)</gray><green>.'
+  # <claimed>, <remaining>
+  claimed-all: '<green><claimed> objet(s) récupéré(s).<gray> <remaining> restant(s) en attente.'
+  mail-empty: '<gray>Vous n''avez aucune récompense en attente.'
+  # <count>
+  items-returned: '<yellow><count> objet(s) n''ont pas pu rentrer et sont remis dans vos récompenses en attente.'
+
+  # <name>
+  template-saved: '<green>Modèle <white><name></white> enregistré.'
+  template-deleted: '<green>Modèle <white><name></white> supprimé.'
+  template-unknown: '<red>Modèle <white><name></white> introuvable.'
+  template-invalid-name: '<red>Nom invalide (lettres minuscules, chiffres, - et _ uniquement, 64 max).'
+  # <templates>
+  template-list: '<gray>Modèles : <white><templates>'
+  template-list-empty: '<gray>Aucun modèle enregistré.'
+
+  usage-admin: '<gold>Commandes /mail :<newline><yellow>/mail</yellow> <gray>- voir ses récompenses en attente<newline><yellow>/mail send <joueur> [quantité] [raison]</yellow> <gray>- envoyer l''objet en main<newline><yellow>/mail give <joueur> <modèle|objet> [quantité] [raison]</yellow> <gray>- envoyer un modèle ou un objet vanilla<newline><yellow>/mail template <save|delete|list> [nom]</yellow> <gray>- gérer les modèles<newline><yellow>/bfplugin reload</yellow> <gray>- recharger la configuration'
+  usage-send: '<red>Usage : /mail send <joueur> [quantité] [raison]'
+  usage-give: '<red>Usage : /mail give <joueur> <modèle|objet> [quantité] [raison]'
+  usage-template: '<red>Usage : /mail template <save|delete|list> [nom]'
