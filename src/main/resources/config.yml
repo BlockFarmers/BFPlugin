@@ -10,7 +10,7 @@
 # (sauf la section "database" qui nécessite un redémarrage)
 
 # Ne pas modifier : sert à mettre à jour ce fichier automatiquement
-config-version: 2
+config-version: 3
 
 # ----------------------------------------------------------
 #  Base de données MariaDB / MySQL
@@ -120,6 +120,41 @@ menu:
     error: 'entity.villager.no'
 
 # ----------------------------------------------------------
+#  /furnace (/four, /smelt, /fours)
+# ----------------------------------------------------------
+# /furnace     : cuit l'objet en main
+# /furnace all : cuit tout ce qui peut l'être dans l'inventaire
+# Utilise les recettes du four classique. Les objets renommés, enchantés,
+# ItemsAdder, ainsi que les outils et armures ne sont jamais cuits.
+furnace:
+  # Donner l'expérience comme un vrai four
+  give-experience: true
+
+# ----------------------------------------------------------
+#  /condense (/blocs, /blocks, /bloc, /block)
+# ----------------------------------------------------------
+# Transforme les objets de l'inventaire en blocs.
+# OBJET: { result: BLOC, amount: quantité nécessaire pour 1 bloc }
+# Les pépites sont transformées en lingots, puis les lingots en blocs.
+# Seuls les objets vanilla non modifiés sont pris en compte.
+condense:
+  recipes:
+    IRON_NUGGET: { result: IRON_INGOT, amount: 9 }
+    GOLD_NUGGET: { result: GOLD_INGOT, amount: 9 }
+    COAL: { result: COAL_BLOCK, amount: 9 }
+    IRON_INGOT: { result: IRON_BLOCK, amount: 9 }
+    GOLD_INGOT: { result: GOLD_BLOCK, amount: 9 }
+    COPPER_INGOT: { result: COPPER_BLOCK, amount: 9 }
+    DIAMOND: { result: DIAMOND_BLOCK, amount: 9 }
+    EMERALD: { result: EMERALD_BLOCK, amount: 9 }
+    LAPIS_LAZULI: { result: LAPIS_BLOCK, amount: 9 }
+    REDSTONE: { result: REDSTONE_BLOCK, amount: 9 }
+    NETHERITE_INGOT: { result: NETHERITE_BLOCK, amount: 9 }
+    RAW_IRON: { result: RAW_IRON_BLOCK, amount: 9 }
+    RAW_GOLD: { result: RAW_GOLD_BLOCK, amount: 9 }
+    RAW_COPPER: { result: RAW_COPPER_BLOCK, amount: 9 }
+
+# ----------------------------------------------------------
 #  Messages
 # ----------------------------------------------------------
 messages:
@@ -138,6 +173,17 @@ messages:
   database-error: '<red>Erreur de base de données, réessayez plus tard.'
   reloaded: '<green>Configuration et modèles rechargés.'
   usage-bfplugin: '<red>Usage : /bfplugin reload'
+
+  # /furnace — <item>, <amount>
+  furnace-not-smeltable: '<red><white><item></white> ne peut pas être cuit.'
+  furnace-done: '<green>Vous avez obtenu <white><item></white> <gray>(x<amount>)</gray><green>.'
+  furnace-all-done: '<green><white><amount></white> objet(s) cuit(s) dans votre inventaire.'
+  furnace-nothing: '<red>Aucun objet à cuire dans votre inventaire.'
+  # /condense — <amount>
+  condense-done: '<green>Minerais transformés : <white><amount></white> bloc(s) créé(s).'
+  condense-nothing: '<red>Pas assez de minerais pour créer un bloc.'
+  # Inventaire plein pendant /furnace ou /condense
+  items-dropped: '<yellow>Votre inventaire est plein : le reste est tombé à vos pieds.'
 
   # <player>, <amount>, <item>
   sent: '<white><item></white> <gray>(x<amount>)</gray> <green>envoyé dans les récompenses de <white><player></white>.'

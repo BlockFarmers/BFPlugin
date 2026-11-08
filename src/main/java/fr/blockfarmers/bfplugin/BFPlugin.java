@@ -5,8 +5,12 @@ import fr.blockfarmers.bfplugin.mail.MailCommand;
 import fr.blockfarmers.bfplugin.mail.MailListener;
 import fr.blockfarmers.bfplugin.mail.MailRepository;
 import fr.blockfarmers.bfplugin.mail.MailService;
+import fr.blockfarmers.bfplugin.tools.CondenseCommand;
+import fr.blockfarmers.bfplugin.tools.FurnaceCommand;
+import fr.blockfarmers.bfplugin.tools.WorkstationCommand;
 import fr.blockfarmers.bfplugin.util.Messages;
 import org.bukkit.command.PluginCommand;
+import org.bukkit.command.TabExecutor;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import org.bukkit.configuration.ConfigurationSection;
@@ -17,17 +21,25 @@ import java.util.logging.Level;
 
 public final class BFPlugin extends JavaPlugin {
 
-    private static final int CONFIG_VERSION = 2;
+    private static final int CONFIG_VERSION = 3;
 
     private Database database;
     private Messages messages;
     private MailService mailService;
+    private FurnaceCommand furnaceCommand;
 
     @Override
     public void onEnable() {
         saveDefaultConfig();
         updateConfig();
         messages = new Messages(this);
+
+        // Commandes utilitaires : indépendantes de la base de données
+        furnaceCommand = new FurnaceCommand(this);
+        register("furnace", furnaceCommand);
+        register("condense", new CondenseCommand(this));
+        register("grindstone", new WorkstationCommand(this, WorkstationCommand.Type.GRINDSTONE));
+        register("stonecutter", new WorkstationCommand(this, WorkstationCommand.Type.STONECUTTER));
 
         try {
             database = new Database(this);
@@ -68,6 +80,14 @@ public final class BFPlugin extends JavaPlugin {
         getLogger().info("BFPlugin activé.");
     }
 
+    private void register(String name, TabExecutor executor) {
+        PluginCommand command = getCommand(name);
+        if (command != null) {
+            command.setExecutor(executor);
+            command.setTabCompleter(executor);
+        }
+    }
+
     @Override
     public void onDisable() {
         if (mailService != null) {
@@ -84,6 +104,9 @@ public final class BFPlugin extends JavaPlugin {
         if (mailService != null) {
             mailService.loadTemplates();
         }
+        if (furnaceCommand != null) {
+            furnaceCommand.clearCache();
+        }
     }
 
     private void updateConfig() {
@@ -92,8 +115,11 @@ public final class BFPlugin extends JavaPlugin {
             return;
         }
 
-        ConfigurationSection oldDatabase = getConfig().getConfigurationSection("database");
-        Map<String, Object> databaseValues = oldDatabase != null ? oldDatabase.getValues(true) : Map.of();
+        // Depuis la v2 : on garde toutes les valeurs déjà personnalisées et on ajoute les nouvelles sections.
+        // Depuis la v1 (format incompatible) : seuls les identifiants de base de données sont conservés.
+        boolean keepAll = current >= 2;
+        ConfigurationSection oldValues = keepAll ? getConfig() : getConfig().getConfigurationSection("database");
+        Map<String, Object> savedValues = oldValues != null ? oldValues.getValues(true) : Map.of();
 
         File file = new File(getDataFolder(), "config.yml");
         File backup = new File(getDataFolder(), "config-ancien-v" + current + ".yml");
@@ -107,14 +133,16 @@ public final class BFPlugin extends JavaPlugin {
 
         saveDefaultConfig();
         reloadConfig();
-        for (Map.Entry<String, Object> entry : databaseValues.entrySet()) {
-            if (!(entry.getValue() instanceof ConfigurationSection)) {
-                getConfig().set("database." + entry.getKey(), entry.getValue());
+        for (Map.Entry<String, Object> entry : savedValues.entrySet()) {
+            if (entry.getValue() instanceof ConfigurationSection || entry.getKey().equals("config-version")) {
+                continue;
             }
+            getConfig().set(keepAll ? entry.getKey() : "database." + entry.getKey(), entry.getValue());
         }
         saveConfig();
         getLogger().warning("config.yml mis à jour (v" + current + " -> v" + CONFIG_VERSION + "). "
-                + "Ancienne version sauvegardée dans " + backup.getName() + ", identifiants de base de données conservés.");
+                + "Ancienne version sauvegardée dans " + backup.getName() + ", "
+                + (keepAll ? "réglages existants conservés." : "identifiants de base de données conservés."));
     }
 
     public Messages messages() {

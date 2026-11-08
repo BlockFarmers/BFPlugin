@@ -36,6 +36,28 @@ supprimé la ligne donne l'objet. Les doubles clics et l'utilisation simultanée
 serveurs ne peuvent donc pas dupliquer d'objets. Si un objet ne rentre finalement pas
 (inventaire modifié entre-temps, déconnexion), il est remis dans la boîte aux lettres.
 
+## Fonctionnalité 2 : commandes utilitaires
+
+| Commande | Alias | Description | Permission |
+|---|---|---|---|
+| `/furnace` | `/four`, `/smelt`, `/fours` | Cuit l'objet tenu en main | `bfplugin.furnace` |
+| `/furnace all` | | Cuit tout ce qui peut l'être dans l'inventaire | `bfplugin.furnace` |
+| `/condense` | `/blocs`, `/blocks`, `/bloc`, `/block` | Transforme les minerais de l'inventaire en blocs | `bfplugin.condense` |
+| `/grindstone` | `/meule`, `/grind` | Ouvre une meule | `bfplugin.grindstone` |
+| `/stonecutter` | `/tailleur` | Ouvre un tailleur de pierre | `bfplugin.stonecutter` |
+
+Ces 4 permissions sont réservées aux OP par défaut : donne-les avec LuckPerms aux grades concernés.
+
+- **/furnace** utilise les recettes du four classique (vanilla + datapacks) et donne l'expérience
+  comme un vrai four (désactivable : `furnace.give-experience`). Les objets renommés, enchantés,
+  ItemsAdder, ainsi que les outils et armures ne sont jamais cuits.
+- **/condense** : pépites → lingots, puis lingots/gemmes/minerais bruts → blocs (charbon, fer, or,
+  cuivre, diamant, émeraude, lapis, redstone, netherite, fer/or/cuivre brut). Liste modifiable dans
+  `condense.recipes`. Seuls les objets vanilla non modifiés sont pris en compte.
+- Si l'inventaire est plein, le surplus tombe aux pieds du joueur.
+- **/grindstone** et **/stonecutter** ouvrent les interfaces vanilla : les objets laissés dedans
+  sont rendus à la fermeture.
+
 ## Installation
 
 ### 1. Base de données
@@ -57,7 +79,7 @@ Prérequis : JDK 21 et Maven (ou IntelliJ IDEA, qui inclut Maven).
 mvn clean package
 ```
 
-Le plugin se trouve ensuite dans `target/BFPlugin-1.0.0.jar`.
+Le plugin se trouve ensuite dans `target/BFPlugin-1.1.0.jar`.
 
 Adapte la version de `paper-api` dans `pom.xml` à la version de ton serveur si besoin.
 
@@ -76,4 +98,10 @@ Adapte la version de `paper-api` dans `pom.xml` à la version de ton serveur si 
   pour recevoir un objet (son UUID est récupéré depuis le cache du serveur).
 - **EssentialsX** possède aussi une commande `/mail`. En cas de conflit, ajoute `mail` dans
   `disabled-commands` du config d'Essentials. `/bfplugin:mail` fonctionne dans tous les cas.
-- **ProAntiTab** : ajoute `mail` (et `recompenses`) dans la liste `global` sur Purpur et sur le proxy.
+- **EssentialsX** possède aussi `/condense`, `/grindstone` et `/stonecutter`. EssentialsX laisse
+  normalement la priorité aux autres plugins ; sinon, ajoute-les dans `disabled-commands`.
+  `/bfplugin:condense` etc. fonctionnent dans tous les cas.
+- **config.yml** : au premier démarrage de la 1.1.0, le fichier passe en version 3. Tes réglages
+  actuels sont conservés et les sections `furnace`, `condense` et les nouveaux messages sont ajoutés
+  (l'ancien fichier est sauvegardé dans `config-ancien-v2.yml`).
+- **ProAntiTab** : ajoute `mail` (et `recompenses`), ainsi que les nouvelles commandes et leurs alias, dans la liste `global` sur Purpur et sur le proxy.

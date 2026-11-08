@@ -5,7 +5,6 @@ api-version: '1.21'
 authors: [BlockFarmers]
 description: Plugin principal du serveur BlockFarmers.
 
-# Téléchargées automatiquement depuis Maven Central au premier démarrage
 libraries:
   - com.zaxxer:HikariCP:6.2.1
   - org.mariadb.jdbc:mariadb-java-client:3.5.1
@@ -19,6 +18,22 @@ commands:
     description: Commandes d'administration de BFPlugin.
     usage: /bfplugin reload
     aliases: [bf]
+  furnace:
+    description: Cuit l'objet en main, ou tout l'inventaire avec /furnace all.
+    usage: /furnace [all]
+    aliases: [four, smelt, fours]
+  condense:
+    description: Transforme les minerais de l'inventaire en blocs.
+    usage: /condense
+    aliases: [blocs, blocks, bloc, block]
+  grindstone:
+    description: Ouvre une meule.
+    usage: /grindstone
+    aliases: [meule, grind]
+  stonecutter:
+    description: Ouvre un tailleur de pierre.
+    usage: /stonecutter
+    aliases: [tailleur]
 
 permissions:
   bfplugin.mail:
@@ -29,4 +44,16 @@ permissions:
     default: op
   bfplugin.mail.admin:
     description: Envoyer des objets, gérer les modèles et recharger la config.
+    default: op
+  bfplugin.furnace:
+    description: Cuire ses objets avec /furnace.
+    default: op
+  bfplugin.condense:
+    description: Transformer ses minerais en blocs avec /condense.
+    default: op
+  bfplugin.grindstone:
+    description: Ouvrir une meule avec /grindstone.
+    default: op
+  bfplugin.stonecutter:
+    description: Ouvrir un tailleur de pierre avec /stonecutter.
     default: op

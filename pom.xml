@@ -6,7 +6,7 @@
 
     <groupId>fr.blockfarmers</groupId>
     <artifactId>BFPlugin</artifactId>
-    <version>1.0.2</version>
+    <version>1.1.0</version>
     <packaging>jar</packaging>
 
     <properties>
@@ -22,14 +22,12 @@
     </repositories>
 
     <dependencies>
-        <!-- API Paper (Purpur est compatible). Adapte la version à celle de ton serveur. -->
         <dependency>
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>
             <version>1.21.4-R0.1-SNAPSHOT</version>
             <scope>provided</scope>
         </dependency>
-        <!-- Téléchargé automatiquement par le serveur au démarrage (section "libraries" du plugin.yml) -->
         <dependency>
             <groupId>com.zaxxer</groupId>
             <artifactId>HikariCP</artifactId>
@@ -41,7 +39,6 @@
     <build>
         <finalName>${project.artifactId}-${project.version}</finalName>
         <resources>
-            <!-- Seul plugin.yml est filtré (remplacement de ${project.version}) -->
             <resource>
                 <directory>src/main/resources</directory>
                 <filtering>true</filtering>
