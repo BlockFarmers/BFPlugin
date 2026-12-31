@@ -34,6 +34,10 @@ commands:
     description: Ouvre un tailleur de pierre.
     usage: /stonecutter
     aliases: [tailleur]
+  nv:
+    description: Active ou désactive la vision nocturne.
+    usage: /nv
+    aliases: [nightvision, visionnocturne]
 
 permissions:
   bfplugin.mail:
@@ -56,4 +60,7 @@ permissions:
     default: op
   bfplugin.stonecutter:
     description: Ouvrir un tailleur de pierre avec /stonecutter.
+    default: op
+  bfplugin.nightvision:
+    description: Activer la vision nocturne avec /nv.
     default: op

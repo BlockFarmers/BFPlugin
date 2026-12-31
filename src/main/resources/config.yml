@@ -10,7 +10,7 @@
 # (sauf la section "database" qui nécessite un redémarrage)
 
 # Ne pas modifier : sert à mettre à jour ce fichier automatiquement
-config-version: 3
+config-version: 4
 
 # ----------------------------------------------------------
 #  Base de données MariaDB / MySQL
@@ -182,6 +182,9 @@ messages:
   # /condense — <amount>
   condense-done: '<green>Minerais transformés : <white><amount></white> bloc(s) créé(s).'
   condense-nothing: '<red>Pas assez de minerais pour créer un bloc.'
+  # /nv
+  nightvision-on: '<green>Vision nocturne activée. <gray>Refaites <white>/nv</white> pour la couper.'
+  nightvision-off: '<yellow>Vision nocturne désactivée.'
   # Inventaire plein pendant /furnace ou /condense
   items-dropped: '<yellow>Votre inventaire est plein : le reste est tombé à vos pieds.'
 

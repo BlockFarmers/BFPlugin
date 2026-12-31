@@ -45,8 +45,9 @@ serveurs ne peuvent donc pas dupliquer d'objets. Si un objet ne rentre finalemen
 | `/condense` | `/blocs`, `/blocks`, `/bloc`, `/block` | Transforme les minerais de l'inventaire en blocs | `bfplugin.condense` |
 | `/grindstone` | `/meule`, `/grind` | Ouvre une meule | `bfplugin.grindstone` |
 | `/stonecutter` | `/tailleur` | Ouvre un tailleur de pierre | `bfplugin.stonecutter` |
+| `/nv` | `/nightvision`, `/visionnocturne` | Active ou désactive la vision nocturne, sans limite de durée | `bfplugin.nightvision` |
 
-Ces 4 permissions sont réservées aux OP par défaut : donne-les avec LuckPerms aux grades concernés.
+Ces 5 permissions sont réservées aux OP par défaut : donne-les avec LuckPerms aux grades concernés.
 
 - **/furnace** utilise les recettes du four classique (vanilla + datapacks) et donne l'expérience
   comme un vrai four (désactivable : `furnace.give-experience`). Les objets renommés, enchantés,
@@ -57,6 +58,8 @@ Ces 4 permissions sont réservées aux OP par défaut : donne-les avec LuckPerms
 - Si l'inventaire est plein, le surplus tombe aux pieds du joueur.
 - **/grindstone** et **/stonecutter** ouvrent les interfaces vanilla : les objets laissés dedans
   sont rendus à la fermeture.
+- **/nv** : le choix est gardé après une mort, un seau de lait, un totem ou une reconnexion.
+  Si le joueur perd la permission, l'effet est retiré à sa prochaine connexion ou réapparition.
 
 ## Installation
 
@@ -79,7 +82,7 @@ Prérequis : JDK 21 et Maven (ou IntelliJ IDEA, qui inclut Maven).
 mvn clean package
 ```
 
-Le plugin se trouve ensuite dans `target/BFPlugin-1.1.0.jar`.
+Le plugin se trouve ensuite dans `target/BFPlugin-1.2.0.jar`.
 
 Adapte la version de `paper-api` dans `pom.xml` à la version de ton serveur si besoin.
 
@@ -104,4 +107,5 @@ Adapte la version de `paper-api` dans `pom.xml` à la version de ton serveur si 
 - **config.yml** : au premier démarrage de la 1.1.0, le fichier passe en version 3. Tes réglages
   actuels sont conservés et les sections `furnace`, `condense` et les nouveaux messages sont ajoutés
   (l'ancien fichier est sauvegardé dans `config-ancien-v2.yml`).
+- **config.yml** : la 1.2.0 passe le fichier en version 4 de la même façon, pour ajouter les messages de `/nv`.
 - **ProAntiTab** : ajoute `mail` (et `recompenses`), ainsi que les nouvelles commandes et leurs alias, dans la liste `global` sur Purpur et sur le proxy.

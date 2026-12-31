@@ -7,6 +7,7 @@ import fr.blockfarmers.bfplugin.mail.MailRepository;
 import fr.blockfarmers.bfplugin.mail.MailService;
 import fr.blockfarmers.bfplugin.tools.CondenseCommand;
 import fr.blockfarmers.bfplugin.tools.FurnaceCommand;
+import fr.blockfarmers.bfplugin.tools.NightVisionCommand;
 import fr.blockfarmers.bfplugin.tools.WorkstationCommand;
 import fr.blockfarmers.bfplugin.util.Messages;
 import org.bukkit.command.PluginCommand;
@@ -21,7 +22,7 @@ import java.util.logging.Level;
 
 public final class BFPlugin extends JavaPlugin {
 
-    private static final int CONFIG_VERSION = 3;
+    private static final int CONFIG_VERSION = 4;
 
     private Database database;
     private Messages messages;
@@ -40,6 +41,9 @@ public final class BFPlugin extends JavaPlugin {
         register("condense", new CondenseCommand(this));
         register("grindstone", new WorkstationCommand(this, WorkstationCommand.Type.GRINDSTONE));
         register("stonecutter", new WorkstationCommand(this, WorkstationCommand.Type.STONECUTTER));
+        NightVisionCommand nightVisionCommand = new NightVisionCommand(this);
+        register("nv", nightVisionCommand);
+        getServer().getPluginManager().registerEvents(nightVisionCommand, this);
 
         try {
             database = new Database(this);
