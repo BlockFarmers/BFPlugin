@@ -60,6 +60,9 @@ Ces 5 permissions sont réservées aux OP par défaut : donne-les avec LuckPerms
   sont rendus à la fermeture.
 - **/nv** : le choix est gardé après une mort, un seau de lait, un totem ou une reconnexion.
   Si le joueur perd la permission, l'effet est retiré à sa prochaine connexion ou réapparition.
+- **Bouton « + » de JEI** : sans commande ni permission, les joueurs qui ont le mod JEI peuvent remplir la grille
+  (table de craft, `/craft`, inventaire) avec leurs propres objets. Maj + clic remplit au maximum.
+  Les fonctions de triche de JEI ne sont pas prises en charge.
 
 ## Installation
 
@@ -82,7 +85,7 @@ Prérequis : JDK 21 et Maven (ou IntelliJ IDEA, qui inclut Maven).
 mvn clean package
 ```
 
-Le plugin se trouve ensuite dans `target/BFPlugin-1.2.0.jar`.
+Le plugin se trouve ensuite dans `target/BFPlugin-1.3.0.jar`.
 
 Adapte la version de `paper-api` dans `pom.xml` à la version de ton serveur si besoin.
 

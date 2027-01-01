@@ -5,6 +5,7 @@ import fr.blockfarmers.bfplugin.mail.MailCommand;
 import fr.blockfarmers.bfplugin.mail.MailListener;
 import fr.blockfarmers.bfplugin.mail.MailRepository;
 import fr.blockfarmers.bfplugin.mail.MailService;
+import fr.blockfarmers.bfplugin.recipe.JeiRecipeTransfer;
 import fr.blockfarmers.bfplugin.tools.CondenseCommand;
 import fr.blockfarmers.bfplugin.tools.FurnaceCommand;
 import fr.blockfarmers.bfplugin.tools.NightVisionCommand;
@@ -44,6 +45,7 @@ public final class BFPlugin extends JavaPlugin {
         NightVisionCommand nightVisionCommand = new NightVisionCommand(this);
         register("nv", nightVisionCommand);
         getServer().getPluginManager().registerEvents(nightVisionCommand, this);
+        new JeiRecipeTransfer(this).register();
 
         try {
             database = new Database(this);
