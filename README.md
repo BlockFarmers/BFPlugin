@@ -40,7 +40,7 @@ serveurs ne peuvent donc pas dupliquer d'objets. Si un objet ne rentre finalemen
 
 | Commande | Alias | Description | Permission |
 |---|---|---|---|
-| `/furnace` | `/four`, `/smelt`, `/fours` | Cuit l'objet tenu en main | `bfplugin.furnace` |
+| `/furnace` | `/four`, `/smelt`, `/fours` | Cuit l'objet tenu en main, ou tout le contenu de la shulker tenue en main | `bfplugin.furnace` |
 | `/furnace all` | | Cuit tout ce qui peut l'être dans l'inventaire | `bfplugin.furnace` |
 | `/condense` | `/blocs`, `/blocks`, `/bloc`, `/block` | Transforme les minerais de l'inventaire en blocs | `bfplugin.condense` |
 | `/grindstone` | `/meule`, `/grind` | Ouvre une meule | `bfplugin.grindstone` |
@@ -51,7 +51,7 @@ Ces 5 permissions sont réservées aux OP par défaut : donne-les avec LuckPerms
 
 - **/furnace** utilise les recettes du four classique (vanilla + datapacks) et donne l'expérience
   comme un vrai four (désactivable : `furnace.give-experience`). Les objets renommés, enchantés,
-  ItemsAdder, ainsi que les outils et armures ne sont jamais cuits.
+  ItemsAdder, ainsi que les outils et armures ne sont jamais cuits. `/furnace all` ne touche pas aux shulkers.
 - **/condense** : pépites → lingots, puis lingots/gemmes/minerais bruts → blocs (charbon, fer, or,
   cuivre, diamant, émeraude, lapis, redstone, netherite, fer/or/cuivre brut). Liste modifiable dans
   `condense.recipes`. Seuls les objets vanilla non modifiés sont pris en compte.
@@ -85,7 +85,7 @@ Prérequis : JDK 21 et Maven (ou IntelliJ IDEA, qui inclut Maven).
 mvn clean package
 ```
 
-Le plugin se trouve ensuite dans `target/BFPlugin-1.3.0.jar`.
+Le plugin se trouve ensuite dans `target/BFPlugin-1.4.0.jar`.
 
 Adapte la version de `paper-api` dans `pom.xml` à la version de ton serveur si besoin.
 
@@ -111,4 +111,5 @@ Adapte la version de `paper-api` dans `pom.xml` à la version de ton serveur si 
   actuels sont conservés et les sections `furnace`, `condense` et les nouveaux messages sont ajoutés
   (l'ancien fichier est sauvegardé dans `config-ancien-v2.yml`).
 - **config.yml** : la 1.2.0 passe le fichier en version 4 de la même façon, pour ajouter les messages de `/nv`.
+  La 1.4.0 le passe en version 5, pour les messages de `/furnace` sur une shulker.
 - **ProAntiTab** : ajoute `mail` (et `recompenses`), ainsi que les nouvelles commandes et leurs alias, dans la liste `global` sur Purpur et sur le proxy.

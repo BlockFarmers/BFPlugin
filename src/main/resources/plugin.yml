@@ -19,7 +19,7 @@ commands:
     usage: /bfplugin reload
     aliases: [bf]
   furnace:
-    description: Cuit l'objet en main, ou tout l'inventaire avec /furnace all.
+    description: Cuit l'objet ou la shulker en main, ou tout l'inventaire avec /furnace all.
     usage: /furnace [all]
     aliases: [four, smelt, fours]
   condense:

@@ -10,7 +10,7 @@
 # (sauf la section "database" qui nécessite un redémarrage)
 
 # Ne pas modifier : sert à mettre à jour ce fichier automatiquement
-config-version: 4
+config-version: 5
 
 # ----------------------------------------------------------
 #  Base de données MariaDB / MySQL
@@ -122,7 +122,7 @@ menu:
 # ----------------------------------------------------------
 #  /furnace (/four, /smelt, /fours)
 # ----------------------------------------------------------
-# /furnace     : cuit l'objet en main
+# /furnace     : cuit l'objet en main, ou tout le contenu de la shulker tenue en main
 # /furnace all : cuit tout ce qui peut l'être dans l'inventaire
 # Utilise les recettes du four classique. Les objets renommés, enchantés,
 # ItemsAdder, ainsi que les outils et armures ne sont jamais cuits.
@@ -179,6 +179,9 @@ messages:
   furnace-done: '<green>Vous avez obtenu <white><item></white> <gray>(x<amount>)</gray><green>.'
   furnace-all-done: '<green><white><amount></white> objet(s) cuit(s) dans votre inventaire.'
   furnace-nothing: '<red>Aucun objet à cuire dans votre inventaire.'
+  furnace-shulker-done: '<green><white><amount></white> objet(s) cuit(s) dans votre shulker.'
+  furnace-shulker-nothing: '<red>Aucun objet à cuire dans cette shulker.'
+  furnace-shulker-stacked: '<red>Tenez une seule shulker en main.'
   # /condense — <amount>
   condense-done: '<green>Minerais transformés : <white><amount></white> bloc(s) créé(s).'
   condense-nothing: '<red>Pas assez de minerais pour créer un bloc.'

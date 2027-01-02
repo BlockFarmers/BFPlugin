@@ -23,7 +23,7 @@ import java.util.logging.Level;
 
 public final class BFPlugin extends JavaPlugin {
 
-    private static final int CONFIG_VERSION = 4;
+    private static final int CONFIG_VERSION = 5;
 
     private Database database;
     private Messages messages;

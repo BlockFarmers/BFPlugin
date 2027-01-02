@@ -5,6 +5,7 @@ import fr.blockfarmers.bfplugin.util.ItemUtil;
 import fr.blockfarmers.bfplugin.util.Messages;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import org.bukkit.Bukkit;
+import org.bukkit.block.ShulkerBox;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabExecutor;
@@ -13,6 +14,7 @@ import org.bukkit.inventory.FurnaceRecipe;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.inventory.Recipe;
+import org.bukkit.inventory.meta.BlockStateMeta;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -89,6 +91,10 @@ public final class FurnaceCommand implements TabExecutor {
     private void smeltHand(Player player) {
         PlayerInventory inventory = player.getInventory();
         ItemStack hand = inventory.getItemInMainHand();
+        if (hand.getItemMeta() instanceof BlockStateMeta meta && meta.getBlockState() instanceof ShulkerBox box) {
+            smeltShulker(player, hand, meta, box);
+            return;
+        }
         if (hand.getType().isAir()) {
             messages.send(player, "hand-empty");
             return;
@@ -114,13 +120,46 @@ public final class FurnaceCommand implements TabExecutor {
         }
     }
 
+    /** Cuit le contenu de la shulker tenue en main : chaque pile reste dans son emplacement. */
+    private void smeltShulker(Player player, ItemStack hand, BlockStateMeta meta, ShulkerBox box) {
+        // Des shulkers empilées partagent le même contenu : une seule à la fois
+        if (hand.getAmount() != 1) {
+            messages.send(player, "furnace-shulker-stacked");
+            return;
+        }
+        ItemStack[] contents = box.getInventory().getContents();
+        Batch batch = smelt(contents);
+        if (batch.smelted() == 0) {
+            messages.send(player, "furnace-shulker-nothing");
+            return;
+        }
+        box.getInventory().setContents(contents);
+        meta.setBlockState(box);
+        hand.setItemMeta(meta);
+        player.getInventory().setItemInMainHand(hand);
+        finish(player, batch, "furnace-shulker-done");
+    }
+
     private void smeltAll(Player player) {
         PlayerInventory inventory = player.getInventory();
         ItemStack[] contents = inventory.getStorageContents();
+        Batch batch = smelt(contents);
+        if (batch.smelted() == 0) {
+            messages.send(player, "furnace-nothing");
+            return;
+        }
+        inventory.setStorageContents(contents);
+        finish(player, batch, "furnace-all-done");
+    }
+
+    private record Batch(int smelted, float experience, List<ItemStack> overflow) {
+    }
+
+    /** Remplace dans le tableau chaque pile qui peut être cuite. */
+    private Batch smelt(ItemStack[] contents) {
         List<ItemStack> overflow = new ArrayList<>();
         int smelted = 0;
         float experience = 0;
-
         for (int i = 0; i < contents.length; i++) {
             ItemStack item = contents[i];
             FurnaceRecipe recipe = find(item);
@@ -134,16 +173,13 @@ public final class FurnaceCommand implements TabExecutor {
             contents[i] = stacks.removeFirst();
             overflow.addAll(stacks);
         }
+        return new Batch(smelted, experience, overflow);
+    }
 
-        if (smelted == 0) {
-            messages.send(player, "furnace-nothing");
-            return;
-        }
-        inventory.setStorageContents(contents);
-        boolean dropped = ToolUtil.giveOrDrop(player, overflow);
-        giveExperience(player, experience);
-
-        messages.send(player, "furnace-all-done", Placeholder.unparsed("amount", String.valueOf(smelted)));
+    private void finish(Player player, Batch batch, String message) {
+        boolean dropped = ToolUtil.giveOrDrop(player, batch.overflow());
+        giveExperience(player, batch.experience());
+        messages.send(player, message, Placeholder.unparsed("amount", String.valueOf(batch.smelted())));
         if (dropped) {
             messages.send(player, "items-dropped");
         }
